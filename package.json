@@ -1,0 +1,35 @@
+{
+  "name": "cca-f-study-portal",
+  "version": "1.0.0",
+  "description": "Claude Certified Architect – Foundations (CCA-F) Study Portal. Complete learning platform with curriculum, resources, flashcards, practice quizzes, and full exam simulation.",
+  "main": "index.html",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "test:unit": "node tests/run-tests.js",
+    "test:e2e": "npx playwright test",
+    "test:e2e:ui": "npx playwright test --ui",
+    "test:e2e:report": "npx playwright show-report",
+    "serve": "npx serve . -p 3000",
+    "serve:python": "python3 -m http.server 3000"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "serve": "^14.0.0"
+  },
+  "keywords": [
+    "anthropic",
+    "claude",
+    "certification",
+    "cca-f",
+    "study",
+    "exam-prep",
+    "mcp",
+    "agentic-ai"
+  ],
+  "author": "CCA-F Study Portal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/cca-f-study-portal.git"
+  }
+}

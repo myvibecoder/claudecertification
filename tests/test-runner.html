@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCA-F Portal — Test Runner</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0a0b0e; --bg2:#111318; --surface:#1c2030; --border:rgba(255,255,255,0.07); --text:#e8eaf0; --text2:#8b90a4; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --orange:#ff6b35; --teal:#00d4a8; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'JetBrains Mono',monospace; font-size:13px; padding:24px; min-height:100vh; }
+h1 { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; margin-bottom:4px; }
+.subtitle { color:var(--text2); margin-bottom:24px; }
+.run-btn { background:var(--orange); color:#fff; border:none; padding:10px 24px; border-radius:8px; font-family:'JetBrains Mono',monospace; font-size:13px; cursor:pointer; margin-bottom:24px; }
+.run-btn:hover { background:#ff8256; }
+.summary { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin-bottom:24px; display:flex; gap:32px; align-items:center; }
+.sum-num { font-family:'Syne',sans-serif; font-size:36px; font-weight:800; }
+.sum-label { font-size:11px; color:var(--text2); text-transform:uppercase; letter-spacing:0.8px; }
+.suite { margin-bottom:20px; }
+.suite-header { font-size:14px; font-weight:500; color:var(--teal); margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+.test-item { display:flex; align-items:flex-start; gap:10px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.03); }
+.test-icon { font-size:12px; margin-top:1px; min-width:16px; }
+.test-name { flex:1; }
+.test-error { color:var(--amber); font-size:11px; margin-top:2px; }
+.pass { color:var(--green); }
+.fail { color:var(--red); }
+#output { white-space:pre; display:none; background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px; font-size:12px; margin-top:20px; overflow-x:auto; }
+</style>
+</head>
+<body>
+<h1>⬡ CCA-F Portal — Test Runner</h1>
+<p class="subtitle">Unit, Integration & Content Accuracy Tests</p>
+
+<button class="run-btn" id="run-btn">▶ Run All Tests</button>
+
+<div class="summary" id="summary" style="display:none">
+  <div>
+    <div class="sum-num pass" id="sum-passed">0</div>
+    <div class="sum-label">Passed</div>
+  </div>
+  <div>
+    <div class="sum-num fail" id="sum-failed">0</div>
+    <div class="sum-label">Failed</div>
+  </div>
+  <div>
+    <div class="sum-num" id="sum-total">0</div>
+    <div class="sum-label">Total</div>
+  </div>
+  <div style="margin-left:auto">
+    <div class="sum-num" id="sum-pct" style="font-size:28px">—</div>
+    <div class="sum-label">Pass Rate</div>
+  </div>
+</div>
+
+<div id="results"></div>
+
+<!-- Load deps -->
+<script src="../src/data.js"></script>
+<script src="../tests/tests.js"></script>
+<script>
+// Override console.log to capture output
+const logs = [];
+const origLog = console.log;
+const origError = console.error;
+console.log = (...args) => { logs.push({type:'log',msg:args.join(' ')}); origLog(...args); };
+console.error = (...args) => { logs.push({type:'error',msg:args.join(' ')}); origError(...args); };
+
+document.getElementById('run-btn').addEventListener('click', () => {
+  logs.length = 0;
+  TEST_RESULTS.passed = 0;
+  TEST_RESULTS.failed = 0;
+  TEST_RESULTS.errors = [];
+
+  const suiteResults = {};
+  const origTest = window.test;
+
+  // Monkey-patch test to capture suite data
+  window.test = (suite, name, fn) => {
+    if (!suiteResults[suite]) suiteResults[suite] = [];
+    try {
+      fn();
+      TEST_RESULTS.passed++;
+      suiteResults[suite].push({ name, passed:true });
+    } catch(e) {
+      TEST_RESULTS.failed++;
+      TEST_RESULTS.errors.push({ suite, test:name, error:e.message });
+      suiteResults[suite].push({ name, passed:false, error:e.message });
+    }
+  };
+
+  runAllTests();
+
+  // Restore
+  window.test = origTest;
+
+  // Update summary
+  const total = TEST_RESULTS.passed + TEST_RESULTS.failed;
+  const pct = Math.round((TEST_RESULTS.passed/total)*100);
+  document.getElementById('sum-passed').textContent = TEST_RESULTS.passed;
+  document.getElementById('sum-failed').textContent = TEST_RESULTS.failed;
+  document.getElementById('sum-total').textContent = total;
+  document.getElementById('sum-pct').textContent = pct + '%';
+  document.getElementById('sum-pct').style.color = pct === 100 ? 'var(--green)' : pct >= 80 ? 'var(--amber)' : 'var(--red)';
+  document.getElementById('summary').style.display = 'flex';
+
+  // Render results
+  let html = '';
+  Object.entries(suiteResults).forEach(([suite, tests]) => {
+    const passed = tests.filter(t => t.passed).length;
+    html += `<div class="suite">
+      <div class="suite-header">📦 ${suite} (${passed}/${tests.length})</div>
+      ${tests.map(t => `
+        <div class="test-item">
+          <span class="test-icon ${t.passed ? 'pass' : 'fail'}">${t.passed ? '✓' : '✗'}</span>
+          <div>
+            <div class="test-name">${t.name}</div>
+            ${!t.passed ? `<div class="test-error">${t.error}</div>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+  });
+  document.getElementById('results').innerHTML = html;
+});
+</script>
+</body>
+</html>

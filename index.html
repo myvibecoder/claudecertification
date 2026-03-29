@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCA-F Study Portal — Claude Certified Architect Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<!-- SIDEBAR NAV -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-mark">⬡</span>
+    <span class="logo-text">CCA-F<br><small>Study Portal</small></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="nav-item active" data-page="dashboard"><span class="nav-icon">◈</span>Dashboard</a></li>
+    <li><a href="#" class="nav-item" data-page="curriculum"><span class="nav-icon">◉</span>Curriculum</a></li>
+    <li><a href="#" class="nav-item" data-page="resources"><span class="nav-icon">◎</span>Resources</a></li>
+    <li><a href="#" class="nav-item" data-page="flashcards"><span class="nav-icon">▣</span>Flashcards</a></li>
+    <li><a href="#" class="nav-item" data-page="quiz"><span class="nav-icon">◆</span>Practice Quiz</a></li>
+    <li><a href="#" class="nav-item" data-page="simulator"><span class="nav-icon">⬟</span>Exam Simulator</a></li>
+    <li><a href="#" class="nav-item" data-page="progress"><span class="nav-icon">◐</span>My Progress</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <div class="exam-badge">
+      <span class="badge-icon">🎯</span>
+      <div>
+        <div class="badge-title">CCA-F Exam</div>
+        <div class="badge-detail">60Q · 120min · $99</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE HEADER -->
+<header class="mobile-header">
+  <button class="hamburger" id="hamburger">☰</button>
+  <span class="mobile-logo">⬡ CCA-F Portal</span>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="main-content">
+
+  <!-- ═══════════════════ DASHBOARD PAGE ═══════════════════ -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <h1>Welcome back, Architect <span class="wave">👋</span></h1>
+      <p class="page-subtitle">Your path to Claude Certified Architect – Foundations</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card accent-orange">
+        <div class="stat-icon">⬡</div>
+        <div class="stat-number" id="stat-overall">0%</div>
+        <div class="stat-label">Overall Progress</div>
+      </div>
+      <div class="stat-card accent-teal">
+        <div class="stat-icon">◎</div>
+        <div class="stat-number" id="stat-modules">0/13</div>
+        <div class="stat-label">Modules Complete</div>
+      </div>
+      <div class="stat-card accent-violet">
+        <div class="stat-icon">◆</div>
+        <div class="stat-number" id="stat-quizzes">0</div>
+        <div class="stat-label">Quizzes Taken</div>
+      </div>
+      <div class="stat-card accent-amber">
+        <div class="stat-icon">⬟</div>
+        <div class="stat-number" id="stat-best-score">—</div>
+        <div class="stat-label">Best Sim Score</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2 class="card-title">Exam Overview</h2>
+        <div class="exam-info-grid">
+          <div class="exam-info-item">
+            <span class="ei-label">Format</span>
+            <span class="ei-val">60 MCQ · Scenario-based</span>
+          </div>
+          <div class="exam-info-item">
+            <span class="ei-label">Duration</span>
+            <span class="ei-val">120 minutes</span>
+          </div>
+          <div class="exam-info-item">
+            <span class="ei-label">Passing</span>
+            <span class="ei-val">~70% (practice: 900/1000)</span>
+          </div>
+          <div class="exam-info-item">
+            <span class="ei-label">Cost</span>
+            <span class="ei-val">$99 / attempt</span>
+          </div>
+          <div class="exam-info-item">
+            <span class="ei-label">Proctored</span>
+            <span class="ei-val">Yes — no tools allowed</span>
+          </div>
+          <div class="exam-info-item">
+            <span class="ei-label">Results</span>
+            <span class="ei-val">Within 2 business days</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Exam Domains</h2>
+        <div class="domain-list">
+          <div class="domain-row">
+            <span class="domain-num">D1</span>
+            <div class="domain-info">
+              <span class="domain-name">Agentic Architecture & Orchestration</span>
+              <div class="domain-bar"><div class="domain-fill" style="width:0%" data-domain="d1"></div></div>
+            </div>
+          </div>
+          <div class="domain-row">
+            <span class="domain-num">D2</span>
+            <div class="domain-info">
+              <span class="domain-name">Model Context Protocol (MCP)</span>
+              <div class="domain-bar"><div class="domain-fill" style="width:0%" data-domain="d2"></div></div>
+            </div>
+          </div>
+          <div class="domain-row">
+            <span class="domain-num">D3</span>
+            <div class="domain-info">
+              <span class="domain-name">Claude Code & Developer Workflows</span>
+              <div class="domain-bar"><div class="domain-fill" style="width:0%" data-domain="d3"></div></div>
+            </div>
+          </div>
+          <div class="domain-row">
+            <span class="domain-num">D4</span>
+            <div class="domain-info">
+              <span class="domain-name">Production Reliability & Quality</span>
+              <div class="domain-bar"><div class="domain-fill" style="width:0%" data-domain="d4"></div></div>
+            </div>
+          </div>
+          <div class="domain-row">
+            <span class="domain-num">D5</span>
+            <div class="domain-info">
+              <span class="domain-name">Prompt Engineering & API Mastery</span>
+              <div class="domain-bar"><div class="domain-fill" style="width:0%" data-domain="d5"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Recommended 12-Week Study Plan</h2>
+      <div class="study-plan-grid">
+        <div class="week-block" data-weeks="1-2">
+          <div class="week-label">Wk 1–2</div>
+          <div class="week-title">Foundations</div>
+          <div class="week-tasks">Claude 101 · AI Fluency Framework · Core API concepts</div>
+        </div>
+        <div class="week-block" data-weeks="3-5">
+          <div class="week-label">Wk 3–5</div>
+          <div class="week-title">API Deep Dive</div>
+          <div class="week-tasks">Building with Claude API (8.1hr) · Messages API · Tool use</div>
+        </div>
+        <div class="week-block" data-weeks="6-7">
+          <div class="week-label">Wk 6–7</div>
+          <div class="week-title">MCP Mastery</div>
+          <div class="week-tasks">Intro MCP · MCP Advanced · Tools/Resources/Prompts primitives</div>
+        </div>
+        <div class="week-block" data-weeks="8-9">
+          <div class="week-label">Wk 8–9</div>
+          <div class="week-title">Claude Code</div>
+          <div class="week-tasks">Claude Code in Action · CI/CD integration · CLAUDE.md patterns</div>
+        </div>
+        <div class="week-block" data-weeks="10-11">
+          <div class="week-label">Wk 10–11</div>
+          <div class="week-title">Practice Mode</div>
+          <div class="week-tasks">Practice questions · Scenario walkthroughs · All 6 exam scenarios</div>
+        </div>
+        <div class="week-block" data-weeks="12">
+          <div class="week-label">Wk 12</div>
+          <div class="week-title">Anti-Patterns</div>
+          <div class="week-tasks">Common traps · Edge cases · Full sim exams</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <button class="qa-btn" onclick="navigateTo('simulator')">🎯 Start Full Exam Simulation</button>
+      <button class="qa-btn qa-secondary" onclick="navigateTo('quiz')">⚡ Quick Practice Quiz</button>
+      <button class="qa-btn qa-secondary" onclick="navigateTo('flashcards')">◈ Study Flashcards</button>
+      <button class="qa-btn qa-secondary" onclick="navigateTo('resources')">📚 Browse Resources</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ CURRICULUM PAGE ═══════════════════ -->
+  <div class="page" id="page-curriculum">
+    <div class="page-header">
+      <h1>Official Curriculum</h1>
+      <p class="page-subtitle">Anthropic Skilljar courses mapped to exam domains</p>
+    </div>
+    <div class="curriculum-grid" id="curriculum-grid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════ RESOURCES PAGE ═══════════════════ -->
+  <div class="page" id="page-resources">
+    <div class="page-header">
+      <h1>Learning Resources</h1>
+      <p class="page-subtitle">Blogs, docs, articles, videos & official links</p>
+    </div>
+    <div class="resource-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="official">Official</button>
+      <button class="filter-btn" data-filter="video">Videos</button>
+      <button class="filter-btn" data-filter="article">Articles</button>
+      <button class="filter-btn" data-filter="docs">Docs</button>
+      <button class="filter-btn" data-filter="blog">Blogs</button>
+    </div>
+    <div class="resources-grid" id="resources-grid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════ FLASHCARDS PAGE ═══════════════════ -->
+  <div class="page" id="page-flashcards">
+    <div class="page-header">
+      <h1>Flashcards</h1>
+      <p class="page-subtitle">Click a card to reveal the answer</p>
+    </div>
+    <div class="flashcard-controls">
+      <select id="fc-domain-filter" class="fc-select">
+        <option value="all">All Domains</option>
+        <option value="D1">D1 – Agentic Architecture</option>
+        <option value="D2">D2 – MCP</option>
+        <option value="D3">D3 – Claude Code</option>
+        <option value="D4">D4 – Production Reliability</option>
+        <option value="D5">D5 – Prompt Engineering</option>
+      </select>
+      <button class="fc-btn" id="fc-shuffle">⟳ Shuffle</button>
+      <span class="fc-counter" id="fc-counter">Card 1 of N</span>
+    </div>
+    <div class="flashcard-area">
+      <div class="flashcard" id="flashcard">
+        <div class="fc-front">
+          <span class="fc-domain-tag" id="fc-domain-tag">D1</span>
+          <p class="fc-question" id="fc-question">Loading...</p>
+          <span class="fc-hint">Click to reveal answer</span>
+        </div>
+        <div class="fc-back">
+          <p class="fc-answer" id="fc-answer">Answer</p>
+        </div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="fc-nav-btn" id="fc-prev">← Prev</button>
+      <button class="fc-nav-btn" id="fc-next">Next →</button>
+    </div>
+    <div class="fc-rating">
+      <span>Rate this card:</span>
+      <button class="rating-btn red" data-rating="hard">Hard</button>
+      <button class="rating-btn amber" data-rating="ok">OK</button>
+      <button class="rating-btn green" data-rating="easy">Easy</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ QUIZ PAGE ═══════════════════ -->
+  <div class="page" id="page-quiz">
+    <div class="page-header">
+      <h1>Practice Quiz</h1>
+      <p class="page-subtitle">Domain-specific questions with instant feedback</p>
+    </div>
+
+    <div id="quiz-setup">
+      <div class="quiz-config card">
+        <h2 class="card-title">Configure Your Quiz</h2>
+        <div class="config-row">
+          <label>Domain</label>
+          <select id="quiz-domain" class="fc-select">
+            <option value="all">All Domains (Mixed)</option>
+            <option value="D1">D1 – Agentic Architecture</option>
+            <option value="D2">D2 – MCP</option>
+            <option value="D3">D3 – Claude Code</option>
+            <option value="D4">D4 – Production Reliability</option>
+            <option value="D5">D5 – Prompt Engineering</option>
+          </select>
+        </div>
+        <div class="config-row">
+          <label>Number of Questions</label>
+          <select id="quiz-count" class="fc-select">
+            <option value="5">5 questions</option>
+            <option value="10" selected>10 questions</option>
+            <option value="20">20 questions</option>
+            <option value="30">30 questions</option>
+          </select>
+        </div>
+        <button class="qa-btn" id="start-quiz-btn">Start Quiz</button>
+      </div>
+    </div>
+
+    <div id="quiz-active" style="display:none">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+      <div class="quiz-meta">
+        <span id="quiz-qnum">Q1 of 10</span>
+        <span class="domain-tag" id="quiz-domain-tag">D1</span>
+        <span id="quiz-score-live">Score: 0/0</span>
+      </div>
+      <div class="card quiz-card" id="quiz-question-card">
+        <div class="quiz-scenario" id="quiz-scenario"></div>
+        <p class="quiz-question-text" id="quiz-question-text"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" style="display:none">
+          <div class="feedback-result" id="feedback-result"></div>
+          <div class="feedback-explanation" id="feedback-explanation"></div>
+        </div>
+        <button class="qa-btn" id="quiz-next-btn" style="display:none">Next Question →</button>
+      </div>
+    </div>
+
+    <div id="quiz-results" style="display:none">
+      <div class="card results-card">
+        <div class="results-header">
+          <div class="results-score" id="results-score">0%</div>
+          <div class="results-grade" id="results-grade">Keep Studying</div>
+        </div>
+        <div class="results-breakdown" id="results-breakdown"></div>
+        <div class="results-actions">
+          <button class="qa-btn" onclick="retakeQuiz()">↺ Retake Quiz</button>
+          <button class="qa-btn qa-secondary" onclick="navigateTo('simulator')">🎯 Try Full Exam</button>
+        </div>
+      </div>
+      <div class="card" id="answer-review">
+        <h2 class="card-title">Answer Review</h2>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ EXAM SIMULATOR PAGE ═══════════════════ -->
+  <div class="page" id="page-simulator">
+    <div class="page-header">
+      <h1>Exam Simulator</h1>
+      <p class="page-subtitle">Full 60-question proctored simulation · 120 minutes</p>
+    </div>
+
+    <div id="sim-setup">
+      <div class="card sim-intro">
+        <div class="sim-intro-icon">⬟</div>
+        <h2>Claude Certified Architect – Foundations</h2>
+        <p>Simulates the actual exam format: 60 scenario-based questions across 5 domains, 120-minute timer, no external help. After submission you get a full score breakdown with domain analysis and per-question feedback.</p>
+        <div class="sim-rules">
+          <div class="rule-item">✓ 60 multiple-choice questions</div>
+          <div class="rule-item">✓ 120-minute time limit</div>
+          <div class="rule-item">✓ 4 randomly selected scenarios</div>
+          <div class="rule-item">✓ No notes or external resources</div>
+          <div class="rule-item">✓ Detailed feedback on completion</div>
+          <div class="rule-item">✓ Domain-level score breakdown</div>
+        </div>
+        <button class="qa-btn" id="start-sim-btn">🎯 Begin Exam Simulation</button>
+      </div>
+    </div>
+
+    <div id="sim-active" style="display:none">
+      <div class="sim-header">
+        <div class="sim-timer" id="sim-timer">2:00:00</div>
+        <div class="sim-progress-text" id="sim-progress-text">Q1 / 60</div>
+        <button class="sim-submit-btn" id="sim-submit-early">Submit Exam</button>
+      </div>
+      <div class="sim-body">
+        <div class="sim-question-area card" id="sim-question-area">
+          <!-- question injected by JS -->
+        </div>
+        <div class="sim-nav-panel">
+          <div class="sim-nav-title">Question Map</div>
+          <div class="sim-q-map" id="sim-q-map"></div>
+          <button class="sim-flag-btn" id="sim-flag-btn">⚑ Flag Question</button>
+        </div>
+      </div>
+      <div class="sim-footer">
+        <button class="sim-nav-btn" id="sim-prev-btn">← Previous</button>
+        <button class="sim-nav-btn primary" id="sim-next-btn">Next →</button>
+      </div>
+    </div>
+
+    <div id="sim-results" style="display:none">
+      <div class="card sim-result-card">
+        <h2 class="sim-result-title">Exam Complete</h2>
+        <div class="sim-score-display">
+          <div class="sim-score-circle" id="sim-score-circle">
+            <div class="sim-score-number" id="sim-score-number">0</div>
+            <div class="sim-score-label">/ 1000</div>
+          </div>
+          <div class="sim-score-meta">
+            <div class="sim-grade" id="sim-grade">Calculating...</div>
+            <div class="sim-pass-fail" id="sim-pass-fail"></div>
+            <div class="sim-time-used" id="sim-time-used"></div>
+          </div>
+        </div>
+        <div class="domain-breakdown" id="domain-breakdown"></div>
+        <div class="sim-result-actions">
+          <button class="qa-btn" id="sim-review-btn">📋 Review All Answers</button>
+          <button class="qa-btn qa-secondary" onclick="resetSimulator()">↺ Retake Exam</button>
+        </div>
+      </div>
+      <div class="card" id="sim-review-area" style="display:none">
+        <h2 class="card-title">Full Answer Review</h2>
+        <div id="sim-review-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ PROGRESS PAGE ═══════════════════ -->
+  <div class="page" id="page-progress">
+    <div class="page-header">
+      <h1>My Progress</h1>
+      <p class="page-subtitle">Track your preparation journey</p>
+    </div>
+    <div class="progress-grid">
+      <div class="card">
+        <h2 class="card-title">Domain Mastery</h2>
+        <div id="domain-mastery-chart"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Simulation History</h2>
+        <div id="sim-history" class="sim-history-list"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Readiness Assessment</h2>
+      <div id="readiness-assessment"></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Weak Areas to Review</h2>
+      <div id="weak-areas"></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="src/data.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
